@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>For You 🤍</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fff5f7;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: white;
+      padding: 28px;
+      border-radius: 18px;
+      max-width: 420px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+    }
+    h2 {
+      font-weight: normal;
+    }
+    img {
+      width: 100%;
+      border-radius: 14px;
+      margin: 15px 0;
+    }
+    button {
+      width: 100%;
+      margin: 8px 0;
+      padding: 12px;
+      border: none;
+      border-radius: 25px;
+      font-size: 15px;
+      background: #ff4d6d;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #e63e5c;
+    }
+    .heart {
+      font-size: 42px;
+      margin-bottom: 10px;
+      animation: pop 0.6s ease;
+    }
+    @keyframes pop {
+      0% { transform: scale(0); }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="card" id="app"></div>
+
+<script>
+let step = 0;
+
+const screens = [
+
+  {
+    question: "Which is the first day we met each other personally?",
+    options: [
+      ["5th January, 2024", false],
+      ["10th January, 2024", true],
+      ["14th January, 2024", false],
+      ["I do not remember dates, only you", false]
+    ],
+    correctMsg: "❤️ That day still lives in my heart.",
+    wrongMsg: "🤍 That is okay. What mattered was that we met."
+  },
+
+  {
+    question: "What is the first gift that I gave you?",
+    options: [
+      ["Chocolate", false],
+      ["Ring and rose", true],
+      ["Hoodie", false],
+      ["Your heart", false]
+    ],
+    correctMsg: "❤️ Small gift, big feelings.",
+    wrongMsg: "🤍 That is alright. I remember how it felt."
+  },
+
+  {
+    question: "What were we actually doing here?",
+    image: "sunset.jpg",
+    options: [
+      ["Waiting for the perfect light", false],
+      ["Talking nonsense and planning where to go next", false],
+      ["Enjoying the view", true],
+      ["Pretending this was not posed", false]
+    ],
+    correctMsg: "❤️ Just us, the view, and a quiet moment I loved.",
+    wrongMsg: "🤍 It is okay. Being there together mattered most."
+  },
+
+  {
+    question: "What does this photo capture best?",
+    image: "kiss.jpg",
+    options: [
+      ["The mood of the moment", false],
+      ["Something real and unplanned", false],
+      ["Just us being us", false],
+      ["A memory that is ours", true]
+    ],
+    correctMsg: "❤️ A memory that belongs only to us.",
+    wrongMsg: "🤍 That is okay. The moment itself mattered."
+  },
+
+  {
+    question: "If I asked you this today, not on a perfect day, but on a real one, what would you choose?",
+    options: [
+      ["I would still choose you, today, tomorrow, always", true],
+      ["I do not need perfect days, I just need you", true]
+    ],
+    correctMsg: "❤️ Thank you. I choose you too, on easy days and on the ones we learn from.",
+    wrongMsg: "❤️ Thank you. I choose you too, on easy days and on the ones we learn from."
+  },
+
+  {
+    question: "Will you be my Valentine?",
+    options: [
+      ["Yes. I would love that.", true],
+      ["I already am. And I am not going anywhere.", true]
+    ],
+    correctMsg:
+      "❤️ Okay.<br><br>" +
+      "That felt really nice to read.<br><br>" +
+      "I know we have had a few difficult days,<br>" +
+      "but this reminded me why I still choose you.<br><br>" +
+      "I love you forever, pilluuuu ❤️ ∞<br><br>" +
+      "Thank you for being mine.",
+    wrongMsg:
+      "❤️ Okay.<br><br>" +
+      "That felt really nice to read.<br><br>" +
+      "I know we have had a few difficult days,<br>" +
+      "but this reminded me why I still choose you.<br><br>" +
+      "I love you forever, pilluuuu ❤️ ∞<br><br>" +
+      "Thank you for being mine."
+  }
+
+];
+
+function render() {
+  const s = screens[step];
+  let html = `<h2>${s.question}</h2>`;
+  if (s.image) {
+    html += `<img src="${s.image}">`;
+  }
+  s.options.forEach(o => {
+    html += `<button onclick="answer(${o[1]})">${o[0]}</button>`;
+  });
+  document.getElementById("app").innerHTML = html;
+}
+
+function answer(correct) {
+  const s = screens[step];
+  let msg = correct ? s.correctMsg : s.wrongMsg;
+  document.getElementById("app").innerHTML =
+    `<div class="heart">❤️</div><p>${msg}</p><button onclick="next()">Next</button>`;
+}
+
+function next() {
+  step++;
+  if (step < screens.length) {
+    render();
+  } else {
+    document.getElementById("app").innerHTML =
+      "<h2>That is everything 🤍</h2><p>I am really glad it is you.</p>";
+  }
+}
+
+render();
+</script>
+
+</body>
+</html>
